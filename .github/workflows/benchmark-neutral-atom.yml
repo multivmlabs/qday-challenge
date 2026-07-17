@@ -1,0 +1,42 @@
+name: Benchmark neutral-atom
+
+# Production benchmark runner for the hardware-window-neutral-atom benchmark.
+# Dispatched by the Polaris orchestrator on a submission branch; it reads the
+# uploaded score artifact. benchmark.sh sandboxes the untrusted contestant build
+# and runs the trusted eval separately.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: benchmark-neutral-atom-${{ github.ref }}
+  cancel-in-progress: true
+
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Setup
+        run: ./setup.sh neutral-atom
+
+      - name: Benchmark
+        run: ./benchmark.neutral-atom.sh
+
+      - name: Upload score
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-score-neutral-atom
+          path: score.json
+          if-no-files-found: error

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "name": "hardware-window-superconducting",
+  "description": "Optimize secp256k1 windowed point addition for the superconducting relative hardware profile.",
+  "category": "rust",
+  "direction": "-",
+  "editablePaths": ["superconducting/src/window_point_add"],
+  "setupCommand": ["bash", "-lc", "./setup.sh superconducting"],
+  "benchmarkCommand": ["bash", "-lc", "./benchmark.superconducting.sh"],
+  "scorePath": "score.json",
+  "runner": { "provider": "github-actions", "workflow": "benchmark-superconducting.yml" },
+  "minScoreImprovementBips": 1
+}

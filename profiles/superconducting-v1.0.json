@@ -1,0 +1,24 @@
+{
+  "id": "superconducting-relative-v1.0",
+  "track": "superconducting",
+  "units": "nanoseconds-before-normalization",
+  "primitives": {
+    "t1": 25,
+    "t_cz": 40,
+    "t_m": 500,
+    "t_r": 250
+  },
+  "raw_duration": {
+    "NEG": 0,
+    "X": 25,
+    "Z": 0,
+    "CX": 90,
+    "CZ": 40,
+    "SWAP": 270,
+    "R": 250,
+    "HMR": 775,
+    "CCX": 590,
+    "CCZ": 540
+  },
+  "derivation": "CX=t_cz+2*t1; CCZ=6*CX; CCX=CCZ+2*t1; SWAP=3*CX; HMR=t1+t_m+t_r"
+}

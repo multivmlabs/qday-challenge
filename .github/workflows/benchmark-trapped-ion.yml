@@ -1,0 +1,43 @@
+name: Benchmark trapped-ion
+
+# Production benchmark runner for the hardware-window-trapped-ion benchmark.
+# The Polaris orchestrator dispatches this on a submission branch, then reads
+# the uploaded score artifact. Treat everything under editablePaths as untrusted;
+# benchmark.sh already sandboxes the contestant build (bubblewrap) and runs the
+# trusted eval separately.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: benchmark-trapped-ion-${{ github.ref }}
+  cancel-in-progress: true
+
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Setup
+        run: ./setup.sh trapped-ion
+
+      - name: Benchmark
+        run: ./benchmark.trapped-ion.sh
+
+      - name: Upload score
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-score-trapped-ion
+          path: score.json
+          if-no-files-found: error

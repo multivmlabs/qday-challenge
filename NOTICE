@@ -1,0 +1,88 @@
+Third-party attribution and provenance
+======================================
+
+ecdsafail-challenge
+-------------------
+
+This project is based in part on `ecdsafail-challenge`, a collaborative
+secp256k1 quantum point-addition challenge:
+
+    https://github.com/ecdsafail/ecdsafail-challenge
+
+The reference revision used to create this project is:
+
+    a505e6d80e9ac2ff80fe6e6a3917e585dd740a8a
+
+Reused or adapted elements include:
+
+  * the circuit representation and validation in `harness/src/circuit.rs`,
+    derived from `src/circuit.rs`;
+  * the bit-sliced simulator in `harness/src/sim.rs`, derived from
+    `src/sim.rs`;
+  * `harness/src/weierstrass_elliptic_curve.rs`, copied without modification
+    from `src/weierstrass_elliptic_curve.rs` at the revision above;
+  * selected point-addition and arithmetic code used by the starter
+    implementations under `neutral_atom/src/window_point_add/`,
+    `trapped_ion/src/window_point_add/`, and
+    `superconducting/src/window_point_add/`, adapted from
+    `src/point_add/`; and
+  * portions of the build, evaluation, benchmark, and setup scaffolding.
+
+The reused material has been reorganized and modified for this challenge.
+Among other changes, this project introduces a multi-crate, multi-hardware
+workspace; a canonical artifact format; table declarations and
+`LOOKUP`/`UNLOOKUP` operations; additional validation; deterministic and
+replay evaluation; and hardware-weighted scoring. The three hardware-track
+starter directories contain separate copies of the adapted point-addition
+implementation so that each track can be edited independently.
+
+The inherited operand-alias checks and conditional handling of the `R` and
+`HMR` operations remain present in the modified circuit and simulator code.
+Those files are modified derivatives, not verbatim copies.
+
+At the reference revision, `ecdsafail-challenge` does not include a root
+license file or a license declaration in its `Cargo.toml`. This notice records
+provenance and attribution; it does not itself grant rights to
+`ecdsafail-challenge`-specific material. The `Apache-2.0` declaration in this
+workspace does not supersede any third-party rights or license terms.
+
+
+zkp_ecc material under CC BY 4.0
+--------------------------------
+
+The `ecdsafail-challenge` NOTICE attributes its original `src/circuit.rs` and
+`src/sim.rs` files to `zkp_ecc`, and its
+`src/weierstrass_elliptic_curve.rs` file to the corresponding Zenodo project.
+This project carries that attribution forward as follows:
+
+  * `harness/src/circuit.rs` and `harness/src/sim.rs` are modified derivatives;
+  * `harness/src/weierstrass_elliptic_curve.rs` is unchanged from the pinned
+    `ecdsafail-challenge` revision. Compared with the Zenodo file, it contains
+    formatting-only changes that were already present in that revision.
+
+Upstream project:
+
+    "Data for 'Securing Elliptic Curve Cryptocurrencies against Quantum
+    Vulnerabilities: Resource Estimates and Mitigations'"
+
+Creators credited by the Zenodo record:
+
+    Ryan Babbush, Adam Zalcman, Craig Gidney, Michael Broughton,
+    Tanuj Khattar, Hartmut Neven, Thiago Bergamaschi, Justin Drake,
+    and Dan Boneh
+
+    DOI: 10.5281/zenodo.19196956
+    https://doi.org/10.5281/zenodo.19196956
+    Source repository: https://github.com/tanujkhattar/zkp_ecc
+
+License for this `zkp_ecc` material:
+
+    Creative Commons Attribution 4.0 International (CC BY 4.0)
+    https://creativecommons.org/licenses/by/4.0/
+
+Credit and a license link are provided above, and changes from the published
+Zenodo material are identified. No claim is made that files not listed in this
+section are necessarily original to this project.
+
+If an upstream author or contributor would like this attribution corrected or
+expanded, please open an issue or contact the maintainers of this repository.

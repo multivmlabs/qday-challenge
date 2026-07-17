@@ -1,0 +1,7 @@
+/target
+.claude/
+score.json
+.autoresearch
+**/.DS_Store
+artifact.bin
+/artifacts/

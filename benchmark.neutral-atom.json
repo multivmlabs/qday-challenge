@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "name": "hardware-window-neutral-atom",
+  "description": "Optimize secp256k1 windowed point addition for the neutral-atom relative hardware profile.",
+  "category": "rust",
+  "direction": "-",
+  "editablePaths": ["neutral_atom/src/window_point_add"],
+  "setupCommand": ["bash", "-lc", "./setup.sh neutral-atom"],
+  "benchmarkCommand": ["bash", "-lc", "./benchmark.neutral-atom.sh"],
+  "scorePath": "score.json",
+  "runner": { "provider": "github-actions", "workflow": "benchmark-neutral-atom.yml" },
+  "minScoreImprovementBips": 1
+}

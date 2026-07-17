@@ -1,0 +1,30 @@
+name: hardware challenge conformance
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.93.0
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test -p hardware_challenge_harness --all-targets
+      - run: cargo check --workspace --all-targets
+
+  small-window:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        track: [neutral-atom, trapped-ion, superconducting]
+        window: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.93.0
+      - uses: Swatinem/rust-cache@v2
+      - run: ./scripts/smoke.sh "${{ matrix.track }}" "${{ matrix.window }}" 64

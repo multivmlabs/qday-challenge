@@ -1,0 +1,16 @@
+[package]
+name = "superconducting"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "superconducting"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+alloy-primitives.workspace = true
+hardware_challenge_harness = { path = "../harness" }
+sha3.workspace = true

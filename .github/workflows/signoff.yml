@@ -1,0 +1,28 @@
+name: reference pipeline sign-off
+
+on:
+  workflow_dispatch:
+    inputs:
+      shots:
+        description: "Shots per track (16384 smoke; 1048576 full sign-off)"
+        required: true
+        default: "16384"
+        type: string
+
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        track: [neutral-atom, trapped-ion, superconducting]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.93.0
+      - uses: Swatinem/rust-cache@v2
+      - run: ./scripts/smoke.sh "${{ matrix.track }}" 16 "${{ inputs.shots }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: "${{ matrix.track }}-reference-${{ inputs.shots }}"
+          path: artifacts/*

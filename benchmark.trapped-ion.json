@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "name": "hardware-window-trapped-ion",
+  "description": "Optimize secp256k1 windowed point addition for the trapped-ion QCCD relative hardware profile.",
+  "category": "rust",
+  "direction": "-",
+  "editablePaths": ["trapped_ion/src/window_point_add"],
+  "setupCommand": ["bash", "-lc", "./setup.sh trapped-ion"],
+  "benchmarkCommand": ["bash", "-lc", "./benchmark.trapped-ion.sh"],
+  "scorePath": "score.json",
+  "runner": { "provider": "github-actions", "workflow": "benchmark-trapped-ion.yml" },
+  "minScoreImprovementBips": 1
+}

@@ -1,0 +1,25 @@
+{
+  "id": "neutral-atom-relative-v1.0",
+  "track": "neutral-atom",
+  "units": "nanoseconds-before-normalization",
+  "primitives": {
+    "t1": 5000,
+    "t_cz": 270,
+    "t_ccz": 450,
+    "t_r": 500000,
+    "t_hmr": 4000000
+  },
+  "raw_duration": {
+    "NEG": 0,
+    "X": 5000,
+    "Z": 0,
+    "CX": 10270,
+    "CZ": 270,
+    "SWAP": 30810,
+    "R": 500000,
+    "HMR": 4000000,
+    "CCX": 10450,
+    "CCZ": 450
+  },
+  "derivation": "CX=2*t1+t_cz; CCX=2*t1+t_ccz; SWAP=3*CX"
+}
